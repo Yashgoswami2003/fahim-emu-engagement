@@ -145,21 +145,65 @@
       object-position: center;
       image-rendering: auto;
       display: block;
-      opacity: calc(0.28 + var(--curtain-open) * 0.72);
+      opacity: calc(0.32 + var(--curtain-open) * 0.68);
       transform: scale(calc(1.04 - var(--curtain-open) * 0.04));
-      transition: transform 0.25s ease-out, opacity 0.25s ease-out;
+      transition: transform 0.2s ease-out, opacity 0.2s ease-out;
     }
 
     .spotlight-beam {
       position: absolute;
       inset: 0;
       z-index: 3;
-      background: radial-gradient(
-        ellipse at 50% 45%,
-        rgba(255, 224, 165, calc(var(--curtain-open) * 0.22)) 0%,
-        transparent 72%
-      );
+      background:
+        radial-gradient(
+          ellipse at 50% 42%,
+          rgba(255, 226, 168, calc(0.12 + var(--curtain-open) * 0.26)) 0%,
+          transparent 70%
+        ),
+        linear-gradient(
+          125deg,
+          transparent 34%,
+          rgba(255, 219, 150, calc(var(--curtain-open) * 0.14)) 49%,
+          transparent 64%
+        );
       pointer-events: none;
+    }
+
+    .hero-title-overlay {
+      position: absolute;
+      top: 14%;
+      left: 50%;
+      transform: translateX(-50%) translateY(calc((1 - var(--curtain-open)) * 12px));
+      z-index: 5;
+      width: 88%;
+      text-align: center;
+      opacity: calc(0.2 + var(--curtain-open) * 0.8);
+      text-shadow: 0 4px 22px rgba(0, 0, 0, 0.88);
+      pointer-events: none;
+    }
+
+    .hero-sub {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      margin-bottom: 4px;
+    }
+
+    .hero-names {
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--text-light);
+    }
+
+    .hero-date {
+      margin-top: 4px;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 12px;
+      color: var(--accent-gold);
+      letter-spacing: 0.8px;
     }
 
     .curtain {
@@ -171,12 +215,12 @@
       background:
         repeating-linear-gradient(
           90deg,
-          rgba(26, 2, 6, 0.92) 0px,
-          rgba(132, 10, 26, 0.97) 18px,
-          rgba(48, 3, 11, 0.98) 36px
+          rgba(26, 2, 6, 0.94) 0px,
+          rgba(138, 10, 26, 0.98) 18px,
+          rgba(48, 3, 11, 0.99) 36px
         );
       box-shadow: inset 0 0 45px rgba(0, 0, 0, 0.85);
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
       pointer-events: none;
       will-change: transform;
     }
@@ -199,8 +243,8 @@
       z-index: 10;
       padding: 6px 14px;
       border-radius: 999px;
-      background: rgba(16, 2, 5, 0.72);
-      border: 1px solid rgba(237, 208, 141, 0.4);
+      background: rgba(16, 2, 5, 0.78);
+      border: 1px solid rgba(237, 208, 141, 0.45);
       color: var(--accent-gold);
       font-family: system-ui, -apple-system, sans-serif;
       font-size: 11px;
@@ -373,6 +417,11 @@
       <section class="hero-stage" id="heroStage">
         <img class="hero-bg-img" src="./both.png" alt="Robiul Islam Fahim and Sumaiya Ibrahim Emu Engagement" />
         <div class="spotlight-beam"></div>
+        <div class="hero-title-overlay">
+          <div class="hero-sub">Together with their families</div>
+          <div class="hero-names">Robiul Islam Fahim &amp; Sumaiya Ibrahim Emu</div>
+          <div class="hero-date">12 • 12 • 2026</div>
+        </div>
         <div class="curtain left"></div>
         <div class="curtain right"></div>
         <div class="scroll-hint">↓ Scroll to open curtains</div>
@@ -565,7 +614,7 @@
         const scrollTop = scrollTrack.scrollTop;
 
         if (isCleared) {
-          const openAmt = Math.min(1, 0.22 + (scrollTop / (trackHeight * 0.45)) * 0.78);
+          const openAmt = Math.min(1, 0.25 + (scrollTop / (trackHeight * 0.42)) * 0.75);
           phoneFrame.style.setProperty("--curtain-open", openAmt.toFixed(3));
         }
 
@@ -694,7 +743,7 @@
         setTimeout(() => {
           if (isCleared) glitterOverlay.style.display = "none";
         }, 650);
-        phoneFrame.style.setProperty("--curtain-open", "0.22");
+        phoneFrame.style.setProperty("--curtain-open", "0.25");
         syncScrollProgress();
       }
 
@@ -776,15 +825,15 @@
         sparkleCanvas.height = Math.max(1, Math.floor(rect.height * dpr));
         spCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-        const count = Math.floor((rect.width * rect.height) / 5500);
-        sparks = Array.from({ length: Math.max(40, Math.min(110, count)) }, () => ({
+        const count = Math.floor((rect.width * rect.height) / 3600);
+        sparks = Array.from({ length: Math.max(70, Math.min(165, count)) }, () => ({
           x: Math.random() * rect.width,
           y: Math.random() * rect.height,
-          r: 0.9 + Math.random() * 2.4,
-          vy: -(0.25 + Math.random() * 0.75),
-          vx: (Math.random() - 0.5) * 0.45,
+          r: 1.0 + Math.random() * 2.9,
+          vy: -(0.3 + Math.random() * 0.85),
+          vx: (Math.random() - 0.5) * 0.55,
           phase: Math.random() * Math.PI * 2,
-          speed: 0.03 + Math.random() * 0.05
+          speed: 0.035 + Math.random() * 0.06
         }));
       }
 
@@ -795,7 +844,7 @@
 
         for (const s of sparks) {
           s.y += s.vy;
-          s.x += s.vx + Math.sin(s.phase) * 0.25;
+          s.x += s.vx + Math.sin(s.phase) * 0.3;
           s.phase += s.speed;
 
           if (s.y < -10) {
@@ -805,12 +854,12 @@
           if (s.x < -10) s.x = rect.width + 10;
           if (s.x > rect.width + 10) s.x = -10;
 
-          const alpha = 0.25 + 0.75 * ((Math.sin(s.phase) + 1) * 0.5);
+          const alpha = 0.32 + 0.68 * ((Math.sin(s.phase) + 1) * 0.5);
           spCtx.save();
           spCtx.globalAlpha = alpha;
-          spCtx.fillStyle = "#ffe39f";
+          spCtx.fillStyle = "#fff1c2";
           spCtx.shadowColor = "#ffd166";
-          spCtx.shadowBlur = 8;
+          spCtx.shadowBlur = 11;
           spCtx.beginPath();
           spCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
           spCtx.fill();
