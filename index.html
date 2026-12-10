@@ -3,25 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Robiul Islam Fahim & Sumaiya Ibrahim Emu — Engagement Invitation</title>
+  <title>Robiul Islam Fahim &amp; Sumaiya Ibrahim Emu — Engagement Invitation</title>
 
   <!-- Share / Link Preview Description & Open Graph -->
   <meta
     name="description"
-    content="Together with their families, Robiul Islam Fahim & Sumaiya Ibrahim Emu invite you to celebrate their engagement on 12.12.2026 (Saturday, 12th December 2026). Venue: [Venue Location To Be Announced]."
+    content="Together with their families, Robiul Islam Fahim &amp; Sumaiya Ibrahim Emu invite you to celebrate their engagement on 12.12.2026 (Saturday, 12th December 2026). Venue: [Venue Location To Be Announced]."
   />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Robiul Islam Fahim & Sumaiya Ibrahim Emu — Engagement Invitation" />
+  <meta property="og:title" content="Robiul Islam Fahim &amp; Sumaiya Ibrahim Emu — Engagement Invitation" />
   <meta
     property="og:description"
-    content="Together with their families, Robiul Islam Fahim & Sumaiya Ibrahim Emu invite you to celebrate their engagement on 12.12.2026 (Saturday, 12th December 2026). Venue: [Venue Location To Be Announced]."
+    content="Together with their families, Robiul Islam Fahim &amp; Sumaiya Ibrahim Emu invite you to celebrate their engagement on 12.12.2026 (Saturday, 12th December 2026). Venue: [Venue Location To Be Announced]."
   />
   <meta property="og:image" content="./both.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Robiul Islam Fahim & Sumaiya Ibrahim Emu — Engagement Invitation" />
+  <meta name="twitter:title" content="Robiul Islam Fahim &amp; Sumaiya Ibrahim Emu — Engagement Invitation" />
   <meta
     name="twitter:description"
-    content="Together with their families, Robiul Islam Fahim & Sumaiya Ibrahim Emu invite you to celebrate their engagement on 12.12.2026 (Saturday, 12th December 2026). Venue: [Venue Location To Be Announced]."
+    content="Together with their families, Robiul Islam Fahim &amp; Sumaiya Ibrahim Emu invite you to celebrate their engagement on 12.12.2026 (Saturday, 12th December 2026). Venue: [Venue Location To Be Announced]."
   />
   <meta name="twitter:image" content="./both.png" />
 
@@ -45,6 +45,7 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      -webkit-tap-highlight-color: transparent;
     }
 
     html, body {
@@ -115,8 +116,9 @@
       width: 100%;
       height: 100%;
       overflow-y: auto;
-      scroll-behavior: smooth;
       -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      touch-action: pan-y;
       scrollbar-width: none;
     }
 
@@ -129,7 +131,7 @@
       position: relative;
       width: 100%;
       height: 100%;
-      min-height: 560px;
+      min-height: 520px;
       overflow: hidden;
       background: #140206;
     }
@@ -212,7 +214,7 @@
       position: relative;
       width: 100%;
       height: 100%;
-      min-height: 560px;
+      min-height: 520px;
       overflow: hidden;
       background: var(--bg-stage);
       perspective: 1100px;
@@ -303,7 +305,7 @@
       inset: 0;
       z-index: 30;
       opacity: 1;
-      transition: opacity 0.75s ease;
+      transition: opacity 0.65s ease;
       touch-action: none;
     }
 
@@ -317,6 +319,7 @@
       height: 100%;
       display: block;
       cursor: grab;
+      touch-action: none;
     }
 
     .blow-hint-bar {
@@ -363,7 +366,7 @@
       <button type="button" class="ctrl-btn" id="replayBtn">↺ Replay</button>
     </div>
 
-    <audio id="customAudio" src="./song_trimmed.mp3" loop preload="auto"></audio>
+    <audio id="customAudio" src="./song_trimmed.mp3" loop preload="auto" playsinline></audio>
 
     <div class="scroll-track" id="scrollTrack">
       <!-- 00:06 - 00:09: Curtains Opening with Scroll + Couple Stage -->
@@ -402,7 +405,7 @@
       <section class="invite-slide" data-index="3">
         <img class="bg-art" src="./boom.png" alt="Engagement Ceremony Invitation Card" />
         <div class="fallback-card">
-          <div>Robiul Islam Fahim & Sumaiya Ibrahim Emu</div>
+          <div>Robiul Islam Fahim &amp; Sumaiya Ibrahim Emu</div>
           <div>12.12.2026 • [Venue Location To Be Announced]</div>
         </div>
       </section>
@@ -590,13 +593,13 @@
             }
           });
         },
-        { root: scrollTrack, threshold: 0.2 }
+        { root: scrollTrack, threshold: 0.15 }
       );
       slides.forEach((slide) => observer.observe(slide));
 
       function drawStartCover() {
         const rect = phoneFrame.getBoundingClientRect();
-        const dpr = window.devicePixelRatio || 1;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
         canvas.width = Math.max(1, Math.floor(rect.width * dpr));
         canvas.height = Math.max(1, Math.floor(rect.height * dpr));
 
@@ -642,7 +645,7 @@
         };
       }
 
-      function eraseAt(clientX, clientY, radiusScale = 0.13) {
+      function eraseAt(clientX, clientY, radiusScale = 0.14) {
         if (isCleared) return;
         const pt = getCanvasPoint(clientX, clientY);
         const radius = Math.min(canvas.width, canvas.height) * radiusScale;
@@ -663,7 +666,7 @@
       }
 
       function checkClearedRatio() {
-        const sampleStep = 16;
+        const sampleStep = 18;
         const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
         let transparentCount = 0;
         let totalSampled = 0;
@@ -677,7 +680,7 @@
           }
         }
 
-        if (totalSampled > 0 && transparentCount / totalSampled > 0.35) {
+        if (totalSampled > 0 && transparentCount / totalSampled > 0.32) {
           completeReveal();
         }
       }
@@ -688,6 +691,9 @@
         startMusic();
         glitterOverlay.classList.add("cleared");
         blowHintBar.classList.add("hidden");
+        setTimeout(() => {
+          if (isCleared) glitterOverlay.style.display = "none";
+        }, 650);
         phoneFrame.style.setProperty("--curtain-open", "0.22");
         syncScrollProgress();
       }
@@ -723,8 +729,9 @@
         isDrawing = false;
         updateMonthBadge(0, false);
         phoneFrame.style.setProperty("--curtain-open", "0");
-        scrollTrack.scrollTo({ top: 0, behavior: "smooth" });
+        scrollTrack.scrollTo({ top: 0, behavior: "auto" });
         slides.forEach((s) => s.classList.remove("is-visible"));
+        glitterOverlay.style.display = "block";
         glitterOverlay.classList.remove("cleared");
         blowHintBar.classList.remove("hidden");
         drawStartCover();
@@ -734,12 +741,12 @@
         if (isCleared) return;
         startMusic();
         isDrawing = true;
-        eraseAt(e.clientX, e.clientY, 0.13);
+        eraseAt(e.clientX, e.clientY, 0.14);
       });
 
       window.addEventListener("pointermove", (e) => {
         if (!isDrawing || isCleared) return;
-        eraseAt(e.clientX, e.clientY, 0.13);
+        eraseAt(e.clientX, e.clientY, 0.14);
       });
 
       window.addEventListener("pointerup", () => {
@@ -770,7 +777,7 @@
         spCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
         const count = Math.floor((rect.width * rect.height) / 5500);
-        sparks = Array.from({ length: Math.max(45, Math.min(120, count)) }, () => ({
+        sparks = Array.from({ length: Math.max(40, Math.min(110, count)) }, () => ({
           x: Math.random() * rect.width,
           y: Math.random() * rect.height,
           r: 0.9 + Math.random() * 2.4,
