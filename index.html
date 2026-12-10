@@ -2,10 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Robiul Islam Fahim & Sumaiya Ibrahim Emu — Engagement Invitation</title>
 
-  <!-- Share / Link Preview Description & Open Graph -->
   <meta
     name="description"
     content="Together with their families, Robiul Islam Fahim & Sumaiya Ibrahim Emu invite you to celebrate their engagement on 12.12.2026 (Saturday, 12th December 2026). Venue: [Venue Location To Be Announced]."
@@ -25,7 +24,6 @@
   />
   <meta name="twitter:image" content="./both.png" />
 
-  <!-- Engagement Favicon (Gold Ring & Heart SVG) -->
   <link
     rel="icon"
     type="image/svg+xml"
@@ -51,6 +49,7 @@
     html, body {
       width: 100%;
       height: 100%;
+      min-height: 100dvh;
       background: radial-gradient(circle at 50% 15%, #2b060d 0%, var(--bg-outer) 78%);
       color: var(--text-light);
       font-family: "Georgia", "Times New Roman", serif;
@@ -64,8 +63,9 @@
       position: relative;
       width: 100vw;
       height: 100vh;
-      max-width: 430px;
-      max-height: 764.44px;
+      height: 100dvh;
+      max-width: 440px;
+      max-height: 782px;
       aspect-ratio: 9 / 16;
       background: var(--bg-stage);
       overflow: hidden;
@@ -73,21 +73,21 @@
       border-radius: 28px;
     }
 
-    /* Mobile + Tablet full-height responsive fit */
-    @media (max-width: 900px) {
+    @media (max-width: 1024px) {
       .phone-frame {
-        max-width: none;
-        max-height: none;
+        max-width: 100vw;
+        max-height: 100dvh;
         width: 100vw;
         height: 100dvh;
         aspect-ratio: auto;
         border-radius: 0;
+        box-shadow: none;
       }
     }
 
     .top-controls {
       position: absolute;
-      top: 14px;
+      top: max(14px, env(safe-area-inset-top));
       left: 14px;
       right: 14px;
       z-index: 60;
@@ -99,10 +99,10 @@
 
     .ctrl-btn {
       pointer-events: auto;
-      padding: 6px 12px;
+      padding: 7px 13px;
       border-radius: 999px;
-      border: 1px solid rgba(237, 208, 141, 0.5);
-      background: rgba(16, 2, 5, 0.72);
+      border: 1px solid rgba(237, 208, 141, 0.55);
+      background: rgba(16, 2, 5, 0.78);
       color: var(--accent-gold);
       font-family: system-ui, -apple-system, sans-serif;
       font-size: 12px;
@@ -117,23 +117,30 @@
       height: 100%;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
-      overscroll-behavior: contain;
+      overscroll-behavior-y: contain;
       touch-action: pan-y;
       scrollbar-width: none;
+    }
+
+    .scroll-track.locked {
+      overflow: hidden;
+      touch-action: none;
     }
 
     .scroll-track::-webkit-scrollbar {
       display: none;
     }
 
-    /* 00:06 - 00:09: Curtains Opening with Scroll to Reveal Couple Stage (both.png) */
     .hero-stage {
       position: relative;
       width: 100%;
       height: 100%;
-      min-height: 520px;
+      flex-shrink: 0;
       overflow: hidden;
-      background: #140206;
+      background: var(--bg-stage);
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .hero-bg-img {
@@ -141,13 +148,14 @@
       z-index: 2;
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
       object-position: center;
+      background: var(--bg-stage);
       image-rendering: auto;
       display: block;
-      opacity: calc(0.32 + var(--curtain-open) * 0.68);
+      opacity: calc(0.6 + var(--curtain-open) * 0.4);
       transform: scale(calc(1.04 - var(--curtain-open) * 0.04));
-      transition: transform 0.2s ease-out, opacity 0.2s ease-out;
+      transition: transform 0.22s ease-out, opacity 0.22s ease-out;
     }
 
     .spotlight-beam {
@@ -158,135 +166,95 @@
       background:
         radial-gradient(
           ellipse at 50% 42%,
-          rgba(255, 226, 168, calc(0.14 + var(--curtain-open) * 0.28)) 0%,
+          rgba(255, 226, 168, calc(0.14 + var(--curtain-open) * 0.22)) 0%,
           transparent 70%
-        ),
-        linear-gradient(
-          125deg,
-          transparent 34%,
-          rgba(255, 219, 150, calc(var(--curtain-open) * 0.16)) 49%,
-          transparent 64%
         );
       pointer-events: none;
-    }
-
-    .hero-title-overlay {
-      position: absolute;
-      top: 14%;
-      left: 50%;
-      transform: translateX(-50%) translateY(calc((1 - var(--curtain-open)) * 12px));
-      z-index: 5;
-      width: 88%;
-      text-align: center;
-      opacity: calc(0.2 + var(--curtain-open) * 0.8);
-      text-shadow: 0 4px 22px rgba(0, 0, 0, 0.88);
-      pointer-events: none;
-    }
-
-    .hero-sub {
-      font-family: system-ui, -apple-system, sans-serif;
-      font-size: 11px;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      color: var(--accent-gold);
-      margin-bottom: 4px;
-    }
-
-    .hero-names {
-      font-size: 22px;
-      font-weight: 700;
-      line-height: 1.2;
-      color: var(--text-light);
-    }
-
-    .hero-date {
-      margin-top: 4px;
-      font-family: system-ui, -apple-system, sans-serif;
-      font-size: 12px;
-      color: var(--accent-gold);
-      letter-spacing: 0.8px;
     }
 
     .curtain {
       position: absolute;
       top: 0;
       bottom: 0;
-      width: 52%;
+      width: 50%;
       z-index: 6;
       background:
         repeating-linear-gradient(
           90deg,
-          rgba(26, 2, 6, 0.94) 0px,
-          rgba(138, 10, 26, 0.98) 18px,
-          rgba(48, 3, 11, 0.99) 36px
+          rgba(26, 2, 6, 0.95) 0px,
+          rgba(138, 10, 26, 0.99) 18px,
+          rgba(48, 3, 11, 1) 36px
         );
       box-shadow: inset 0 0 45px rgba(0, 0, 0, 0.85);
-      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
       pointer-events: none;
       will-change: transform;
     }
 
     .curtain.left {
       left: 0;
-      transform: translateX(calc(var(--curtain-open) * -94%));
+      transform: translateX(calc(var(--curtain-open) * -100%));
     }
 
     .curtain.right {
       right: 0;
-      transform: translateX(calc(var(--curtain-open) * 94%));
+      transform: translateX(calc(var(--curtain-open) * 100%));
     }
 
     .scroll-hint {
       position: absolute;
-      bottom: 22px;
-      left: 50%;
-      transform: translateX(-50%);
+      bottom: max(18px, calc(env(safe-area-inset-bottom) + 10px));
+      right: 16px;
       z-index: 10;
-      padding: 6px 14px;
+      padding: 5px 12px;
       border-radius: 999px;
-      background: rgba(16, 2, 5, 0.78);
-      border: 1px solid rgba(237, 208, 141, 0.45);
+      background: rgba(16, 2, 5, 0.85);
+      border: 1px solid rgba(237, 208, 141, 0.52);
       color: var(--accent-gold);
       font-family: system-ui, -apple-system, sans-serif;
       font-size: 11px;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.3px;
+      white-space: nowrap;
       opacity: calc(1 - var(--curtain-open));
+      transition: opacity 0.25s ease;
       pointer-events: none;
     }
 
-    /* Scroll Image Sections (Envelope -> Calendar -> Final Card) */
     .invite-slide {
       position: relative;
       width: 100%;
       height: 100%;
-      min-height: 520px;
+      flex-shrink: 0;
       overflow: hidden;
       background: var(--bg-stage);
+      display: flex;
+      align-items: center;
+      justify-content: center;
       perspective: 1100px;
     }
 
     .invite-slide img.bg-art {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
       object-position: center;
+      background: var(--bg-stage);
       image-rendering: auto;
       display: block;
       opacity: 0;
-      transform: translateY(38px) scale(0.98);
-      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
-                  transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(20px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .invite-slide.is-visible img.bg-art {
       opacity: 1;
-      transform: translateY(0) scale(1);
+      transform: translateY(0);
     }
 
-    /* 00:13 - 00:15: Calendar Page Flipping */
     .calendar-page-switcher {
       position: absolute;
-      top: 32%;
+      top: 14%;
       left: 50%;
       transform: translateX(-50%);
       z-index: 12;
@@ -302,6 +270,7 @@
       font-size: 12px;
       font-weight: 700;
       letter-spacing: 1px;
+      white-space: nowrap;
       cursor: pointer;
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55);
       transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
@@ -329,7 +298,6 @@
       display: flex;
     }
 
-    /* Golden Sprinkles Overlay Layer */
     .sparkles-layer {
       position: absolute;
       inset: 0;
@@ -345,11 +313,11 @@
       display: block;
     }
 
-    /* 00:03 - 00:05: Glitter Dissolve (start.png) */
     .glitter-overlay {
       position: absolute;
       inset: 0;
       z-index: 30;
+      background: radial-gradient(circle at 50% 35%, #590817 0%, #240309 78%);
       opacity: 1;
       transition: opacity 0.65s ease;
       touch-action: none;
@@ -368,40 +336,29 @@
       touch-action: none;
     }
 
-    .blow-hint-bar {
+    .blow-btn {
       position: absolute;
-      bottom: 24px;
+      bottom: max(28px, calc(env(safe-area-inset-bottom) + 18px));
       left: 50%;
       transform: translateX(-50%);
-      z-index: 31;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 8px 14px;
+      z-index: 40;
+      border: 1px solid rgba(255, 232, 168, 0.9);
       border-radius: 999px;
-      background: rgba(16, 2, 5, 0.78);
-      border: 1px solid rgba(237, 208, 141, 0.45);
-      color: var(--text-light);
-      font-family: system-ui, -apple-system, sans-serif;
-      font-size: 12px;
-      white-space: nowrap;
-      backdrop-filter: blur(6px);
-    }
-
-    .blow-hint-bar.hidden {
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .blow-btn {
-      border: none;
-      border-radius: 999px;
-      padding: 5px 12px;
+      padding: 9px 22px;
       background: var(--accent-gold);
       color: #210509;
+      font-family: system-ui, -apple-system, sans-serif;
       font-weight: 700;
-      font-size: 12px;
+      font-size: 13px;
+      white-space: nowrap;
       cursor: pointer;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.75);
+      transition: opacity 0.25s ease, transform 0.2s ease;
+    }
+
+    .blow-btn.hidden {
+      opacity: 0;
+      pointer-events: none;
     }
   </style>
 </head>
@@ -414,22 +371,15 @@
 
     <audio id="customAudio" src="./song_trimmed.mp3" loop preload="auto" playsinline></audio>
 
-    <div class="scroll-track" id="scrollTrack">
-      <!-- 00:06 - 00:09: Curtains Opening with Scroll + Couple Stage -->
+    <div class="scroll-track locked" id="scrollTrack">
       <section class="hero-stage" id="heroStage">
         <img class="hero-bg-img" src="./both.png" alt="Robiul Islam Fahim and Sumaiya Ibrahim Emu Engagement" />
         <div class="spotlight-beam"></div>
-        <div class="hero-title-overlay">
-          <div class="hero-sub">Together with their families</div>
-          <div class="hero-names">Robiul Islam Fahim & Sumaiya Ibrahim Emu</div>
-          <div class="hero-date">12 • 12 • 2026</div>
-        </div>
-        <div class="curtain left"></div>
-        <div class="curtain right"></div>
-        <div class="scroll-hint">↓ Scroll to open curtains</div>
+        <div class="curtain left" id="curtainLeft"></div>
+        <div class="curtain right" id="curtainRight"></div>
+        <div class="scroll-hint" id="scrollHint">↓ Scroll</div>
       </section>
 
-      <!-- 00:10 - 00:12: Satin Silk & Lace Envelope Slide Up -->
       <section class="invite-slide" data-index="1">
         <img class="bg-art" src="./opening.png" alt="Dear family and friends envelope" />
         <div class="fallback-card">
@@ -438,7 +388,6 @@
         </div>
       </section>
 
-      <!-- 00:13 - 00:15: Calendar Page Flipping (February 2026 -> April 2026 -> December 2026) -->
       <section class="invite-slide" id="calendarSlide" data-index="2">
         <div class="calendar-page-switcher">
           <button type="button" class="month-badge" id="monthBadge" title="Tap to flip page">
@@ -452,7 +401,6 @@
         </div>
       </section>
 
-      <!-- Final Card (boom.png) -->
       <section class="invite-slide" data-index="3">
         <img class="bg-art" src="./boom.png" alt="Engagement Ceremony Invitation Card" />
         <div class="fallback-card">
@@ -462,18 +410,13 @@
       </section>
     </div>
 
-    <!-- Golden Sprinkles Animation Layer -->
     <div class="sparkles-layer" id="sparklesLayer">
       <canvas id="sparklesCanvas"></canvas>
     </div>
 
-    <!-- 00:03 - 00:05: Glitter Dissolve Layer -->
     <div class="glitter-overlay" id="glitterOverlay">
       <canvas id="glitterCanvas"></canvas>
-      <div class="blow-hint-bar" id="blowHintBar">
-        <span>Drag / swipe or blow to open</span>
-        <button type="button" class="blow-btn" id="blowBtn">💨 Blow</button>
-      </div>
+      <button type="button" class="blow-btn" id="blowBtn">💨 Blow</button>
     </div>
   </div>
 
@@ -489,7 +432,6 @@
       const glitterOverlay = document.getElementById("glitterOverlay");
       const canvas = document.getElementById("glitterCanvas");
       const blowBtn = document.getElementById("blowBtn");
-      const blowHintBar = document.getElementById("blowHintBar");
       const phoneFrame = document.getElementById("phoneFrame");
 
       const ctx = canvas.getContext("2d", { willReadFrequently: true });
@@ -498,9 +440,29 @@
 
       let isDrawing = false;
       let isCleared = false;
+      let hasWiped = false;
       let blowAnimId = null;
+      let hideOverlayTimer = null;
 
-      // February 2026 -> April 2026 -> December 2026 page-turn sequence
+      function lockFirstScreen() {
+        isCleared = false;
+        scrollTrack.classList.add("locked");
+        scrollTrack.scrollTop = 0;
+        phoneFrame.style.setProperty("--curtain-open", "0");
+        glitterOverlay.style.display = "block";
+        glitterOverlay.classList.remove("cleared");
+        blowBtn.classList.remove("hidden");
+      }
+
+      lockFirstScreen();
+
+      scrollTrack.addEventListener("wheel", (e) => {
+        if (!isCleared) {
+          e.preventDefault();
+          scrollTrack.scrollTop = 0;
+        }
+      }, { passive: false });
+
       const monthSequence = ["FEBRUARY 2026", "APRIL 2026", "DECEMBER 2026"];
       let monthIndex = 0;
 
@@ -528,7 +490,6 @@
         updateMonthBadge((monthIndex + 1) % monthSequence.length, true);
       });
 
-      // Audio playback (trimmed ./song_trimmed.mp3 with soft chime fallback)
       let audioCtx = null;
       let melodyTimer = null;
       let isMusicPlaying = false;
@@ -612,13 +573,17 @@
       });
 
       function syncScrollProgress() {
+        if (!isCleared) {
+          scrollTrack.scrollTop = 0;
+          phoneFrame.style.setProperty("--curtain-open", "0");
+          return;
+        }
+
         const trackHeight = Math.max(1, scrollTrack.clientHeight);
         const scrollTop = scrollTrack.scrollTop;
 
-        if (isCleared) {
-          const openAmt = Math.min(1, 0.25 + (scrollTop / (trackHeight * 0.42)) * 0.75);
-          phoneFrame.style.setProperty("--curtain-open", openAmt.toFixed(3));
-        }
+        const openAmt = Math.min(1, 0.22 + (scrollTop / (trackHeight * 0.14)) * 0.78);
+        phoneFrame.style.setProperty("--curtain-open", openAmt.toFixed(3));
 
         if (calendarSlide) {
           const slideTop = calendarSlide.offsetTop;
@@ -644,7 +609,7 @@
             }
           });
         },
-        { root: scrollTrack, threshold: 0.15 }
+        { root: scrollTrack, threshold: 0.12 }
       );
       slides.forEach((slide) => observer.observe(slide));
 
@@ -676,14 +641,6 @@
           grad.addColorStop(1, "#1c0207");
           ctx.fillStyle = grad;
           ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-          ctx.fillStyle = "#edd08d";
-          ctx.textAlign = "center";
-          ctx.font = `italic ${Math.floor(canvas.width * 0.062)}px Georgia, serif`;
-          ctx.fillText("An invitation is hiding", canvas.width / 2, canvas.height * 0.44);
-          ctx.fillText("under the glow...", canvas.width / 2, canvas.height * 0.51);
-          ctx.font = `italic ${Math.floor(canvas.width * 0.044)}px Georgia, serif`;
-          ctx.fillText("Blow on the glass — one gentle breath", canvas.width / 2, canvas.height * 0.82);
         }
         ctx.restore();
       }
@@ -696,8 +653,9 @@
         };
       }
 
-      function eraseAt(clientX, clientY, radiusScale = 0.14) {
+      function eraseAt(clientX, clientY, radiusScale = 0.16) {
         if (isCleared) return;
+        hasWiped = true;
         const pt = getCanvasPoint(clientX, clientY);
         const radius = Math.min(canvas.width, canvas.height) * radiusScale;
 
@@ -717,6 +675,7 @@
       }
 
       function checkClearedRatio() {
+        if (!hasWiped || isCleared) return;
         const sampleStep = 18;
         const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
         let transparentCount = 0;
@@ -731,7 +690,7 @@
           }
         }
 
-        if (totalSampled > 0 && transparentCount / totalSampled > 0.32) {
+        if (totalSampled > 0 && transparentCount / totalSampled > 0.22) {
           completeReveal();
         }
       }
@@ -739,28 +698,32 @@
       function completeReveal() {
         if (isCleared) return;
         isCleared = true;
+        scrollTrack.classList.remove("locked");
         startMusic();
+        glitterOverlay.style.display = "block";
         glitterOverlay.classList.add("cleared");
-        blowHintBar.classList.add("hidden");
-        setTimeout(() => {
+        blowBtn.classList.add("hidden");
+        if (hideOverlayTimer) clearTimeout(hideOverlayTimer);
+        hideOverlayTimer = setTimeout(() => {
           if (isCleared) glitterOverlay.style.display = "none";
         }, 650);
-        phoneFrame.style.setProperty("--curtain-open", "0.25");
+        phoneFrame.style.setProperty("--curtain-open", "0.22");
         syncScrollProgress();
       }
 
       function triggerBreathSweep() {
         if (isCleared) return;
+        hasWiped = true;
         startMusic();
-        blowHintBar.classList.add("hidden");
+        blowBtn.classList.add("hidden");
         let progress = 0;
         const rect = canvas.getBoundingClientRect();
 
         function step() {
-          progress += 0.06;
+          progress += 0.07;
           const cx = rect.left + rect.width * (0.15 + progress * 0.7);
           const cy = rect.top + rect.height * (0.48 + Math.sin(progress * Math.PI * 2) * 0.16);
-          eraseAt(cx, cy, 0.22);
+          eraseAt(cx, cy, 0.24);
 
           if (progress < 1 && !isCleared) {
             blowAnimId = requestAnimationFrame(step);
@@ -776,15 +739,15 @@
           cancelAnimationFrame(blowAnimId);
           blowAnimId = null;
         }
-        isCleared = false;
+        if (hideOverlayTimer) {
+          clearTimeout(hideOverlayTimer);
+          hideOverlayTimer = null;
+        }
         isDrawing = false;
+        hasWiped = false;
+        lockFirstScreen();
         updateMonthBadge(0, false);
-        phoneFrame.style.setProperty("--curtain-open", "0");
-        scrollTrack.scrollTo({ top: 0, behavior: "auto" });
         slides.forEach((s) => s.classList.remove("is-visible"));
-        glitterOverlay.style.display = "block";
-        glitterOverlay.classList.remove("cleared");
-        blowHintBar.classList.remove("hidden");
         drawStartCover();
       }
 
@@ -792,15 +755,19 @@
         if (isCleared) return;
         startMusic();
         isDrawing = true;
-        eraseAt(e.clientX, e.clientY, 0.14);
+        eraseAt(e.clientX, e.clientY, 0.16);
       });
 
       window.addEventListener("pointermove", (e) => {
         if (!isDrawing || isCleared) return;
-        eraseAt(e.clientX, e.clientY, 0.14);
+        eraseAt(e.clientX, e.clientY, 0.16);
       });
 
       window.addEventListener("pointerup", () => {
+        isDrawing = false;
+      });
+
+      window.addEventListener("pointercancel", () => {
         isDrawing = false;
       });
 
@@ -812,7 +779,7 @@
       replayBtn.addEventListener("click", resetExperience);
 
       startImg.addEventListener("load", () => {
-        if (!isCleared) drawStartCover();
+        if (!isCleared && !hasWiped) drawStartCover();
       });
 
       const sparkleCanvas = document.getElementById("sparklesCanvas");
@@ -827,17 +794,17 @@
         sparkleCanvas.height = Math.max(1, Math.floor(rect.height * dpr));
         spCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-        const count = Math.floor((rect.width * rect.height) / 2600);
-        sparks = Array.from({ length: Math.max(95, Math.min(220, count)) }, (_, idx) => {
-          const isBokeh = idx % 5 === 0;
+        const count = Math.floor((rect.width * rect.height) / 1900);
+        sparks = Array.from({ length: Math.max(140, Math.min(280, count)) }, (_, idx) => {
+          const isBokeh = idx % 6 === 0;
           return {
             x: Math.random() * rect.width,
             y: Math.random() * rect.height,
-            r: isBokeh ? 2.2 + Math.random() * 2.4 : 0.75 + Math.random() * 1.45,
-            vy: -(0.25 + Math.random() * 0.9),
-            vx: (Math.random() - 0.5) * 0.5,
+            r: isBokeh ? 2.4 + Math.random() * 2.5 : 0.9 + Math.random() * 1.6,
+            vy: -(0.3 + Math.random() * 0.95),
+            vx: (Math.random() - 0.5) * 0.55,
             phase: Math.random() * Math.PI * 2,
-            speed: 0.04 + Math.random() * 0.07,
+            speed: 0.045 + Math.random() * 0.075,
             isBokeh
           };
         });
@@ -850,7 +817,7 @@
 
         for (const s of sparks) {
           s.y += s.vy;
-          s.x += s.vx + Math.sin(s.phase) * 0.28;
+          s.x += s.vx + Math.sin(s.phase) * 0.3;
           s.phase += s.speed;
 
           if (s.y < -12) {
@@ -861,7 +828,7 @@
           if (s.x > rect.width + 12) s.x = -12;
 
           const twinkle = (Math.sin(s.phase) + 1) * 0.5;
-          const alpha = s.isBokeh ? 0.14 + twinkle * 0.24 : 0.25 + twinkle * 0.72;
+          const alpha = s.isBokeh ? 0.18 + twinkle * 0.28 : 0.35 + twinkle * 0.65;
 
           spCtx.save();
           spCtx.globalAlpha = alpha;
@@ -874,7 +841,7 @@
             spCtx.arc(s.x, s.y, s.r * 2.2, 0, Math.PI * 2);
             spCtx.fill();
           } else {
-            spCtx.fillStyle = twinkle > 0.75 ? "#ffffff" : "#ffe39f";
+            spCtx.fillStyle = twinkle > 0.72 ? "#ffffff" : "#ffe39f";
             spCtx.beginPath();
             spCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
             spCtx.fill();
