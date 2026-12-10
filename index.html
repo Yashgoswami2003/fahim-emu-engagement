@@ -3,25 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Robiul Islam Fahim &amp; Sumaiya Ibrahim Emu — Engagement Invitation</title>
+  <title>Robiul Islam Fahim & Sumaiya Ibrahim Emu — Engagement Invitation</title>
 
   <!-- Share / Link Preview Description & Open Graph -->
   <meta
     name="description"
-    content="Together with their families, Robiul Islam Fahim &amp; Sumaiya Ibrahim Emu invite you to celebrate their engagement on 12.12.2026 (Saturday, 12th December 2026). Venue: [Venue Location To Be Announced]."
+    content="Together with their families, Robiul Islam Fahim & Sumaiya Ibrahim Emu invite you to celebrate their engagement on 12.12.2026 (Saturday, 12th December 2026). Venue: [Venue Location To Be Announced]."
   />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Robiul Islam Fahim &amp; Sumaiya Ibrahim Emu — Engagement Invitation" />
+  <meta property="og:title" content="Robiul Islam Fahim & Sumaiya Ibrahim Emu — Engagement Invitation" />
   <meta
     property="og:description"
-    content="Together with their families, Robiul Islam Fahim &amp; Sumaiya Ibrahim Emu invite you to celebrate their engagement on 12.12.2026 (Saturday, 12th December 2026). Venue: [Venue Location To Be Announced]."
+    content="Together with their families, Robiul Islam Fahim & Sumaiya Ibrahim Emu invite you to celebrate their engagement on 12.12.2026 (Saturday, 12th December 2026). Venue: [Venue Location To Be Announced]."
   />
   <meta property="og:image" content="./both.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Robiul Islam Fahim &amp; Sumaiya Ibrahim Emu — Engagement Invitation" />
+  <meta name="twitter:title" content="Robiul Islam Fahim & Sumaiya Ibrahim Emu — Engagement Invitation" />
   <meta
     name="twitter:description"
-    content="Together with their families, Robiul Islam Fahim &amp; Sumaiya Ibrahim Emu invite you to celebrate their engagement on 12.12.2026 (Saturday, 12th December 2026). Venue: [Venue Location To Be Announced]."
+    content="Together with their families, Robiul Islam Fahim & Sumaiya Ibrahim Emu invite you to celebrate their engagement on 12.12.2026 (Saturday, 12th December 2026). Venue: [Venue Location To Be Announced]."
   />
   <meta name="twitter:image" content="./both.png" />
 
@@ -282,6 +282,21 @@
       display: flex;
     }
 
+    /* Golden Sprinkles Overlay Layer */
+    .sparkles-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 8;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    #sparklesCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
     /* 00:03 - 00:05: Glitter Dissolve (start.png) */
     .glitter-overlay {
       position: absolute;
@@ -387,10 +402,15 @@
       <section class="invite-slide" data-index="3">
         <img class="bg-art" src="./boom.png" alt="Engagement Ceremony Invitation Card" />
         <div class="fallback-card">
-          <div>Robiul Islam Fahim &amp; Sumaiya Ibrahim Emu</div>
+          <div>Robiul Islam Fahim & Sumaiya Ibrahim Emu</div>
           <div>12.12.2026 • [Venue Location To Be Announced]</div>
         </div>
       </section>
+    </div>
+
+    <!-- Golden Sprinkles Animation Layer -->
+    <div class="sparkles-layer" id="sparklesLayer">
+      <canvas id="sparklesCanvas"></canvas>
     </div>
 
     <!-- 00:03 - 00:05: Glitter Dissolve Layer -->
@@ -737,10 +757,68 @@
         if (!isCleared) drawStartCover();
       });
 
+      const sparkleCanvas = document.getElementById("sparklesCanvas");
+      const spCtx = sparkleCanvas ? sparkleCanvas.getContext("2d") : null;
+      let sparks = [];
+
+      function resizeSparkles() {
+        if (!sparkleCanvas || !spCtx) return;
+        const rect = phoneFrame.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        sparkleCanvas.width = Math.max(1, Math.floor(rect.width * dpr));
+        sparkleCanvas.height = Math.max(1, Math.floor(rect.height * dpr));
+        spCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const count = Math.floor((rect.width * rect.height) / 5500);
+        sparks = Array.from({ length: Math.max(45, Math.min(120, count)) }, () => ({
+          x: Math.random() * rect.width,
+          y: Math.random() * rect.height,
+          r: 0.9 + Math.random() * 2.4,
+          vy: -(0.25 + Math.random() * 0.75),
+          vx: (Math.random() - 0.5) * 0.45,
+          phase: Math.random() * Math.PI * 2,
+          speed: 0.03 + Math.random() * 0.05
+        }));
+      }
+
+      function renderSparkles() {
+        if (!sparkleCanvas || !spCtx) return;
+        const rect = phoneFrame.getBoundingClientRect();
+        spCtx.clearRect(0, 0, rect.width, rect.height);
+
+        for (const s of sparks) {
+          s.y += s.vy;
+          s.x += s.vx + Math.sin(s.phase) * 0.25;
+          s.phase += s.speed;
+
+          if (s.y < -10) {
+            s.y = rect.height + 10;
+            s.x = Math.random() * rect.width;
+          }
+          if (s.x < -10) s.x = rect.width + 10;
+          if (s.x > rect.width + 10) s.x = -10;
+
+          const alpha = 0.25 + 0.75 * ((Math.sin(s.phase) + 1) * 0.5);
+          spCtx.save();
+          spCtx.globalAlpha = alpha;
+          spCtx.fillStyle = "#ffe39f";
+          spCtx.shadowColor = "#ffd166";
+          spCtx.shadowBlur = 8;
+          spCtx.beginPath();
+          spCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          spCtx.fill();
+          spCtx.restore();
+        }
+        requestAnimationFrame(renderSparkles);
+      }
+
       window.addEventListener("resize", () => {
         if (!isCleared) drawStartCover();
+        resizeSparkles();
       });
 
+      resizeSparkles();
+      renderSparkles();
       drawStartCover();
     })();
   </script>
