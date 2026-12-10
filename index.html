@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Robiul Islam Fahim &amp; Sumaiya Ibrahim Emu — Engagement Invitation</title>
+
+  <!-- Share / Link Preview Description & Open Graph -->
+  <meta
+    name="description"
+    content="Together with their families, Robiul Islam Fahim &amp; Sumaiya Ibrahim Emu invite you to celebrate their engagement on 12.12.2026 (Saturday, 12th December 2026). Venue: [Venue Location To Be Announced]."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Robiul Islam Fahim &amp; Sumaiya Ibrahim Emu — Engagement Invitation" />
+  <meta
+    property="og:description"
+    content="Together with their families, Robiul Islam Fahim &amp; Sumaiya Ibrahim Emu invite you to celebrate their engagement on 12.12.2026 (Saturday, 12th December 2026). Venue: [Venue Location To Be Announced]."
+  />
+  <meta property="og:image" content="./both.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Robiul Islam Fahim &amp; Sumaiya Ibrahim Emu — Engagement Invitation" />
+  <meta
+    name="twitter:description"
+    content="Together with their families, Robiul Islam Fahim &amp; Sumaiya Ibrahim Emu invite you to celebrate their engagement on 12.12.2026 (Saturday, 12th December 2026). Venue: [Venue Location To Be Announced]."
+  />
+  <meta name="twitter:image" content="./both.png" />
+
+  <!-- Engagement Favicon (Gold Ring & Heart SVG) -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232b060d'/%3E%3Ccircle cx='32' cy='38' r='16' fill='none' stroke='%23edd08d' stroke-width='4.5'/%3E%3Cpath d='M32 23c-3.5-5-11-4-11 2.2 0 4.6 6.2 8.3 11 12.8 4.8-4.5 11-8.2 11-12.8 0-6.2-7.5-7.2-11-2.2z' fill='%23edd08d'/%3E%3C/svg%3E"
+  />
+
+  <style>
+    :root {
+      --bg-outer: #080102;
+      --bg-stage: #140206;
+      --accent-gold: #edd08d;
+      --text-light: #fbf2e4;
+      --curtain-open: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 50% 15%, #2b060d 0%, var(--bg-outer) 78%);
+      color: var(--text-light);
+      font-family: "Georgia", "Times New Roman", serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .phone-frame {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      max-width: 430px;
+      max-height: 764.44px;
+      aspect-ratio: 9 / 16;
+      background: var(--bg-stage);
+      overflow: hidden;
+      box-shadow: 0 28px 90px rgba(0, 0, 0, 0.92);
+      border-radius: 28px;
+    }
+
+    /* Mobile + Tablet full-height responsive fit */
+    @media (max-width: 900px) {
+      .phone-frame {
+        max-width: none;
+        max-height: none;
+        width: 100vw;
+        height: 100dvh;
+        aspect-ratio: auto;
+        border-radius: 0;
+      }
+    }
+
+    .top-controls {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      right: 14px;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+
+    .ctrl-btn {
+      pointer-events: auto;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(237, 208, 141, 0.5);
+      background: rgba(16, 2, 5, 0.72);
+      color: var(--accent-gold);
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+    }
+
+    .scroll-track {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow-y: auto;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .scroll-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* 00:06 - 00:09: Curtains Opening with Scroll to Reveal Couple Stage (both.png) */
+    .hero-stage {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 560px;
+      overflow: hidden;
+      background: #140206;
+    }
+
+    .hero-bg-img {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      image-rendering: auto;
+      display: block;
+      opacity: calc(0.28 + var(--curtain-open) * 0.72);
+      transform: scale(calc(1.04 - var(--curtain-open) * 0.04));
+      transition: transform 0.25s ease-out, opacity 0.25s ease-out;
+    }
+
+    .spotlight-beam {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      background: radial-gradient(
+        ellipse at 50% 45%,
+        rgba(255, 224, 165, calc(var(--curtain-open) * 0.22)) 0%,
+        transparent 72%
+      );
+      pointer-events: none;
+    }
+
+    .curtain {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 52%;
+      z-index: 6;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          rgba(26, 2, 6, 0.92) 0px,
+          rgba(132, 10, 26, 0.97) 18px,
+          rgba(48, 3, 11, 0.98) 36px
+        );
+      box-shadow: inset 0 0 45px rgba(0, 0, 0, 0.85);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+      will-change: transform;
+    }
+
+    .curtain.left {
+      left: 0;
+      transform: translateX(calc(var(--curtain-open) * -94%));
+    }
+
+    .curtain.right {
+      right: 0;
+      transform: translateX(calc(var(--curtain-open) * 94%));
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(16, 2, 5, 0.72);
+      border: 1px solid rgba(237, 208, 141, 0.4);
+      color: var(--accent-gold);
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.4px;
+      opacity: calc(1 - var(--curtain-open));
+      pointer-events: none;
+    }
+
+    /* Scroll Image Sections (Envelope -> Calendar -> Final Card) */
+    .invite-slide {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 560px;
+      overflow: hidden;
+      background: var(--bg-stage);
+      perspective: 1100px;
+    }
+
+    .invite-slide img.bg-art {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      image-rendering: auto;
+      display: block;
+      opacity: 0;
+      transform: translateY(38px) scale(0.98);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .invite-slide.is-visible img.bg-art {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* 00:13 - 00:15: Calendar Page Flipping */
+    .calendar-page-switcher {
+      position: absolute;
+      top: 32%;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 12;
+      pointer-events: auto;
+    }
+
+    .month-badge {
+      padding: 5px 15px;
+      border-radius: 999px;
+      background: rgba(24, 4, 8, 0.88);
+      border: 1px solid rgba(237, 208, 141, 0.7);
+      color: var(--accent-gold);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+    }
+
+    .month-badge.flipping {
+      transform: rotateX(75deg);
+      opacity: 0.4;
+    }
+
+    .fallback-card {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      width: 88%;
+      height: 100%;
+      margin: 0 auto;
+      gap: 8px;
+    }
+
+    .fallback-card.show {
+      display: flex;
+    }
+
+    /* 00:03 - 00:05: Glitter Dissolve (start.png) */
+    .glitter-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 30;
+      opacity: 1;
+      transition: opacity 0.75s ease;
+      touch-action: none;
+    }
+
+    .glitter-overlay.cleared {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #glitterCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: grab;
+    }
+
+    .blow-hint-bar {
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 31;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(16, 2, 5, 0.78);
+      border: 1px solid rgba(237, 208, 141, 0.45);
+      color: var(--text-light);
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 12px;
+      white-space: nowrap;
+      backdrop-filter: blur(6px);
+    }
+
+    .blow-hint-bar.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .blow-btn {
+      border: none;
+      border-radius: 999px;
+      padding: 5px 12px;
+      background: var(--accent-gold);
+      color: #210509;
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="phone-frame" id="phoneFrame">
+    <div class="top-controls">
+      <button type="button" class="ctrl-btn" id="musicBtn">♪ Music</button>
+      <button type="button" class="ctrl-btn" id="replayBtn">↺ Replay</button>
+    </div>
+
+    <audio id="customAudio" src="./song_trimmed.mp3" loop preload="auto"></audio>
+
+    <div class="scroll-track" id="scrollTrack">
+      <!-- 00:06 - 00:09: Curtains Opening with Scroll + Couple Stage -->
+      <section class="hero-stage" id="heroStage">
+        <img class="hero-bg-img" src="./both.png" alt="Robiul Islam Fahim and Sumaiya Ibrahim Emu Engagement" />
+        <div class="spotlight-beam"></div>
+        <div class="curtain left"></div>
+        <div class="curtain right"></div>
+        <div class="scroll-hint">↓ Scroll to open curtains</div>
+      </section>
+
+      <!-- 00:10 - 00:12: Satin Silk & Lace Envelope Slide Up -->
+      <section class="invite-slide" data-index="1">
+        <img class="bg-art" src="./opening.png" alt="Dear family and friends envelope" />
+        <div class="fallback-card">
+          <div>Dear family and friends</div>
+          <div>We have waited for this day for a long time...</div>
+        </div>
+      </section>
+
+      <!-- 00:13 - 00:15: Calendar Page Flipping (February 2026 -> April 2026 -> December 2026) -->
+      <section class="invite-slide" id="calendarSlide" data-index="2">
+        <div class="calendar-page-switcher">
+          <button type="button" class="month-badge" id="monthBadge" title="Tap to flip page">
+            FEBRUARY 2026 ↻
+          </button>
+        </div>
+        <img class="bg-art" src="./calendar.png" alt="December 2026 Save the Date Calendar" />
+        <div class="fallback-card">
+          <div>DECEMBER 2026</div>
+          <div>12.12.2026 (Saturday, 12th December 2026)</div>
+        </div>
+      </section>
+
+      <!-- Final Card (boom.png) -->
+      <section class="invite-slide" data-index="3">
+        <img class="bg-art" src="./boom.png" alt="Engagement Ceremony Invitation Card" />
+        <div class="fallback-card">
+          <div>Robiul Islam Fahim &amp; Sumaiya Ibrahim Emu</div>
+          <div>12.12.2026 • [Venue Location To Be Announced]</div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 00:03 - 00:05: Glitter Dissolve Layer -->
+    <div class="glitter-overlay" id="glitterOverlay">
+      <canvas id="glitterCanvas"></canvas>
+      <div class="blow-hint-bar" id="blowHintBar">
+        <span>Drag / swipe or blow to open</span>
+        <button type="button" class="blow-btn" id="blowBtn">💨 Blow</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const scrollTrack = document.getElementById("scrollTrack");
+      const calendarSlide = document.getElementById("calendarSlide");
+      const monthBadge = document.getElementById("monthBadge");
+      const slides = Array.from(document.querySelectorAll(".invite-slide"));
+      const replayBtn = document.getElementById("replayBtn");
+      const musicBtn = document.getElementById("musicBtn");
+      const customAudio = document.getElementById("customAudio");
+      const glitterOverlay = document.getElementById("glitterOverlay");
+      const canvas = document.getElementById("glitterCanvas");
+      const blowBtn = document.getElementById("blowBtn");
+      const blowHintBar = document.getElementById("blowHintBar");
+      const phoneFrame = document.getElementById("phoneFrame");
+
+      const ctx = canvas.getContext("2d", { willReadFrequently: true });
+      const startImg = new Image();
+      startImg.src = "./start.png";
+
+      let isDrawing = false;
+      let isCleared = false;
+      let blowAnimId = null;
+
+      // February 2026 -> April 2026 -> December 2026 page-turn sequence
+      const monthSequence = ["FEBRUARY 2026", "APRIL 2026", "DECEMBER 2026"];
+      let monthIndex = 0;
+
+      function triggerFlipAnimation() {
+        monthBadge.classList.remove("flipping");
+        void monthBadge.offsetWidth;
+        monthBadge.classList.add("flipping");
+        setTimeout(() => {
+          monthBadge.classList.remove("flipping");
+        }, 280);
+      }
+
+      function updateMonthBadge(idx, animate = false) {
+        const clamped = Math.max(0, Math.min(monthSequence.length - 1, idx));
+        if (clamped !== monthIndex && animate) {
+          triggerFlipAnimation();
+        }
+        monthIndex = clamped;
+        const label = monthSequence[monthIndex];
+        monthBadge.textContent = monthIndex < monthSequence.length - 1 ? `${label} ↻` : `★ ${label}`;
+      }
+
+      monthBadge.addEventListener("click", (e) => {
+        e.stopPropagation();
+        updateMonthBadge((monthIndex + 1) % monthSequence.length, true);
+      });
+
+      // Audio playback (trimmed ./song_trimmed.mp3 with soft chime fallback)
+      let audioCtx = null;
+      let melodyTimer = null;
+      let isMusicPlaying = false;
+      let useCustomFile = false;
+
+      const notes = [261.63, 329.63, 392.00, 493.88, 523.25, 493.88, 392.00, 329.63];
+      let noteIdx = 0;
+
+      function playChime(freq) {
+        if (!audioCtx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContextClass) return;
+          audioCtx = new AudioContextClass();
+        }
+        if (audioCtx.state === "suspended") {
+          audioCtx.resume();
+        }
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, now);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(0.045, now + 0.08);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.4);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 1.45);
+      }
+
+      async function startMusic() {
+        if (isMusicPlaying) return;
+        try {
+          await customAudio.play();
+          useCustomFile = true;
+          isMusicPlaying = true;
+          musicBtn.textContent = "🔊 Music";
+          return;
+        } catch (_) {
+          useCustomFile = false;
+        }
+
+        playChime(notes[noteIdx % notes.length]);
+        noteIdx++;
+        melodyTimer = setInterval(() => {
+          playChime(notes[noteIdx % notes.length]);
+          noteIdx++;
+        }, 950);
+        isMusicPlaying = true;
+        musicBtn.textContent = "🔊 Music";
+      }
+
+      function stopMusic() {
+        isMusicPlaying = false;
+        musicBtn.textContent = "♪ Music";
+        if (useCustomFile) {
+          customAudio.pause();
+        }
+        if (melodyTimer) {
+          clearInterval(melodyTimer);
+          melodyTimer = null;
+        }
+      }
+
+      musicBtn.addEventListener("click", () => {
+        if (isMusicPlaying) stopMusic();
+        else startMusic();
+      });
+
+      document.querySelectorAll("img").forEach((img) => {
+        img.addEventListener("error", () => {
+          const fb = img.parentElement && img.parentElement.querySelector(".fallback-card");
+          if (fb) {
+            img.style.display = "none";
+            fb.classList.add("show");
+          }
+        });
+      });
+
+      function syncScrollProgress() {
+        const trackHeight = Math.max(1, scrollTrack.clientHeight);
+        const scrollTop = scrollTrack.scrollTop;
+
+        if (isCleared) {
+          const openAmt = Math.min(1, 0.22 + (scrollTop / (trackHeight * 0.45)) * 0.78);
+          phoneFrame.style.setProperty("--curtain-open", openAmt.toFixed(3));
+        }
+
+        if (calendarSlide) {
+          const slideTop = calendarSlide.offsetTop;
+          const slideHeight = Math.max(1, calendarSlide.offsetHeight);
+          const rel = (scrollTop + trackHeight * 0.5 - slideTop) / slideHeight;
+          if (rel >= 0.62) {
+            updateMonthBadge(2, true);
+          } else if (rel >= 0.32) {
+            updateMonthBadge(1, true);
+          } else if (rel >= 0.05) {
+            updateMonthBadge(0, true);
+          }
+        }
+      }
+
+      scrollTrack.addEventListener("scroll", syncScrollProgress, { passive: true });
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+            }
+          });
+        },
+        { root: scrollTrack, threshold: 0.2 }
+      );
+      slides.forEach((slide) => observer.observe(slide));
+
+      function drawStartCover() {
+        const rect = phoneFrame.getBoundingClientRect();
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+        canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+
+        ctx.save();
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.globalCompositeOperation = "source-over";
+
+        if (startImg.complete && startImg.naturalWidth > 0) {
+          const cw = canvas.width;
+          const ch = canvas.height;
+          const iw = startImg.naturalWidth;
+          const ih = startImg.naturalHeight;
+          const scale = Math.max(cw / iw, ch / ih);
+          const drawW = iw * scale;
+          const drawH = ih * scale;
+          const dx = (cw - drawW) / 2;
+          const dy = (ch - drawH) / 2;
+          ctx.drawImage(startImg, dx, dy, drawW, drawH);
+        } else {
+          const grad = ctx.createLinearGradient(0, 0, 0, canvas.height);
+          grad.addColorStop(0, "#6b0b1d");
+          grad.addColorStop(0.5, "#3b040e");
+          grad.addColorStop(1, "#1c0207");
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+          ctx.fillStyle = "#edd08d";
+          ctx.textAlign = "center";
+          ctx.font = `italic ${Math.floor(canvas.width * 0.062)}px Georgia, serif`;
+          ctx.fillText("An invitation is hiding", canvas.width / 2, canvas.height * 0.44);
+          ctx.fillText("under the glow...", canvas.width / 2, canvas.height * 0.51);
+          ctx.font = `italic ${Math.floor(canvas.width * 0.044)}px Georgia, serif`;
+          ctx.fillText("Blow on the glass — one gentle breath", canvas.width / 2, canvas.height * 0.82);
+        }
+        ctx.restore();
+      }
+
+      function getCanvasPoint(clientX, clientY) {
+        const rect = canvas.getBoundingClientRect();
+        return {
+          x: ((clientX - rect.left) * canvas.width) / rect.width,
+          y: ((clientY - rect.top) * canvas.height) / rect.height,
+        };
+      }
+
+      function eraseAt(clientX, clientY, radiusScale = 0.13) {
+        if (isCleared) return;
+        const pt = getCanvasPoint(clientX, clientY);
+        const radius = Math.min(canvas.width, canvas.height) * radiusScale;
+
+        ctx.save();
+        ctx.globalCompositeOperation = "destination-out";
+        const radial = ctx.createRadialGradient(pt.x, pt.y, radius * 0.12, pt.x, pt.y, radius);
+        radial.addColorStop(0, "rgba(0,0,0,1)");
+        radial.addColorStop(0.65, "rgba(0,0,0,0.75)");
+        radial.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = radial;
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, radius, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        checkClearedRatio();
+      }
+
+      function checkClearedRatio() {
+        const sampleStep = 16;
+        const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+        let transparentCount = 0;
+        let totalSampled = 0;
+
+        for (let y = 0; y < canvas.height; y += sampleStep) {
+          for (let x = 0; x < canvas.width; x += sampleStep) {
+            totalSampled++;
+            if (data[(y * canvas.width + x) * 4 + 3] < 60) {
+              transparentCount++;
+            }
+          }
+        }
+
+        if (totalSampled > 0 && transparentCount / totalSampled > 0.35) {
+          completeReveal();
+        }
+      }
+
+      function completeReveal() {
+        if (isCleared) return;
+        isCleared = true;
+        startMusic();
+        glitterOverlay.classList.add("cleared");
+        blowHintBar.classList.add("hidden");
+        phoneFrame.style.setProperty("--curtain-open", "0.22");
+        syncScrollProgress();
+      }
+
+      function triggerBreathSweep() {
+        if (isCleared) return;
+        startMusic();
+        blowHintBar.classList.add("hidden");
+        let progress = 0;
+        const rect = canvas.getBoundingClientRect();
+
+        function step() {
+          progress += 0.06;
+          const cx = rect.left + rect.width * (0.15 + progress * 0.7);
+          const cy = rect.top + rect.height * (0.48 + Math.sin(progress * Math.PI * 2) * 0.16);
+          eraseAt(cx, cy, 0.22);
+
+          if (progress < 1 && !isCleared) {
+            blowAnimId = requestAnimationFrame(step);
+          } else {
+            completeReveal();
+          }
+        }
+        blowAnimId = requestAnimationFrame(step);
+      }
+
+      function resetExperience() {
+        if (blowAnimId) {
+          cancelAnimationFrame(blowAnimId);
+          blowAnimId = null;
+        }
+        isCleared = false;
+        isDrawing = false;
+        updateMonthBadge(0, false);
+        phoneFrame.style.setProperty("--curtain-open", "0");
+        scrollTrack.scrollTo({ top: 0, behavior: "smooth" });
+        slides.forEach((s) => s.classList.remove("is-visible"));
+        glitterOverlay.classList.remove("cleared");
+        blowHintBar.classList.remove("hidden");
+        drawStartCover();
+      }
+
+      canvas.addEventListener("pointerdown", (e) => {
+        if (isCleared) return;
+        startMusic();
+        isDrawing = true;
+        eraseAt(e.clientX, e.clientY, 0.13);
+      });
+
+      window.addEventListener("pointermove", (e) => {
+        if (!isDrawing || isCleared) return;
+        eraseAt(e.clientX, e.clientY, 0.13);
+      });
+
+      window.addEventListener("pointerup", () => {
+        isDrawing = false;
+      });
+
+      blowBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        triggerBreathSweep();
+      });
+
+      replayBtn.addEventListener("click", resetExperience);
+
+      startImg.addEventListener("load", () => {
+        if (!isCleared) drawStartCover();
+      });
+
+      window.addEventListener("resize", () => {
+        if (!isCleared) drawStartCover();
+      });
+
+      drawStartCover();
+    })();
+  </script>
+</body>
+</html>
